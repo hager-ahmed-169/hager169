@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بحث CSS و JavaScript | هاجر المنصور</title>
+<style>
+  body{font-family:Tahoma,Arial,sans-serif;background:#fff;line-height:1.9;margin:20px;color:#333}
+  h1,h2,h3{color:#c0392b}
+  .center{text-align:center}
+  input{padding:6px;margin:4px;border:1px solid #ccc;border-radius:6px}
+  button{background:#FF6B9D;color:white;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-size:16px;margin:5px}
+  button:hover{background:#E75480}
+  #welcomeMsg{display:none;background:#FFF0F5;border:2px dashed #FF6B9D;padding:12px;border-radius:10px;text-align:center;font-weight:bold;margin:15px 0}
+  hr{border:1px solid #eee}
+  .dark{background:#2b2b2b;color:#f1f1f1}
+</style>
+</head>
+<body>
+
+<h2 class="center">CSS</h2>
+<p>CSS دي بقي اللي بتخلي شكل الصفحة حلو، من غيرها الصفحة هتبقي كلام فوق بعضه وشكلها وحش.</p>
+<p>هي اللي بتغير لون الكلام ولون الخلفية وحجم الخط وشكل الصندوق والمسافات.</p>
+
+<p style="color:#FF6B9D;text-align:center">هاجر المنصور</p>
+<p style="color:#c0392b;text-align:center">هاجر المنصور</p>
+<h2 style="text-align:center">هاجر المنصور</h2>
+
+<div class="center">
+  <button onclick="showWelcome()">اضغط هنا للترحيب 👋</button>
+  <button onclick="changeColor()">غيّر لون الخلفية 🎨</button>
+  <div id="welcomeMsg"></div>
+</div>
+
+<p>user name : <input type="text" placeholder="user name"></p>
+<p>password : <input type="password" placeholder="password"> <button>ارسال</button></p>
+
+<hr>
+
+<h2 class="center">جربي بنفسك</h2>
+<div class="center">
+  <button onclick="showWelcome()">اضغط للترحيب</button>
+  <br><br>
+  الرقم الاول <input type="number" id="n1"> الرقم الثاني <input type="number" id="n2"> <button onclick="sum()">احسب</button>
+  <p>النتيجة : <span id="res"></span></p>
+  <p>ادخل الدرجة من 100 <input type="number" id="grade"> <button onclick="checkGrade()">اعرف النتيجة</button></p>
+  <p>النتيجة : <span id="gradeRes"></span></p>
+  <p>لو جبت 50 او اكتر هتبقي ناجح ولو اقل هتبقي راسب.</p>
+</div>
+
+<hr>
+
+<h2 class="center">الخاتمة</h2>
+<p>انا من البحث ده فهمت ان CSS مهمة جدا مش بس بتغير الالوان والخطوط، دي كمان بتنظم الصفحة وبتخليها شكلها حلو ومريحة.</p>
+<p>وعرفت كمان ان احنا بنفصل التنسيق عن المحتوي لبراحتنا، لان لو حبينا نغير شكل الموقع مش هنحتاج نعمل في كل صفحة لوحدها.</p>
+
+<script>
+  function showWelcome(){
+    let m = document.getElementById("welcomeMsg");
+    m.style.display = "block";
+    m.innerHTML = "أهلاً وسهلاً بيك في موقعي يا دكتور مهاز 💜 نورتيني ✨";
+    alert("أهلاً بيك في موقعي 💜");
+  }
+  function changeColor(){
+    document.body.classList.toggle("dark");
+  }
+  function sum(){
+    let a = Number(document.getElementById("n1").value);
+    let b = Number(document.getElementById("n2").value);
+    document.getElementById("res").innerText = a + b;
+  }
+  function checkGrade(){
+    let g = Number(document.getElementById("grade").value);
+    document.getElementById("gradeRes").innerText = g >= 50 ? "ناجح 🎉" : "راسب";
+  }
+</script>
+
+</body>
+</html>
